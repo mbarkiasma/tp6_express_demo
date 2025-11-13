@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mes tâches</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/scripts.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/tasks">Tâches</a>
+      <a href="/about">À propos</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Liste des tâches</h1>
+
+    <p>Nombre total de tâches : <strong><%= total %></strong></p>
+
+    
+    <section class="card">
+      <h2>Ajouter une nouvelle tâche</h2>
+      <form id="taskForm">
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="Titre de la tâche"
+          required
+        />
+        <button type="submit" class="btn">Ajouter</button>
+      </form>
+      <p id="error" class="error"></p>
+    </section>
+
+    
+    <section class="card">
+      <h2>Tâches actuelles</h2>
+      <ul id="taskList">
+        <% tasks.forEach(task => { %>
+          <li>
+            <span><%= task.title %></span>
+            -
+            <% if (task.done) { %>
+              <span class="status done">Terminée</span>
+            <% } else { %>
+              <span class="status todo">À faire</span>
+            <% } %>
+          </li>
+        <% }); %>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
